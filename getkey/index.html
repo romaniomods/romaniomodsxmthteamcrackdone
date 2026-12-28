@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get a Free Key</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #000000;
+            --bg-secondary: #0a0a0a;
+            --bg-card: #0a0a0a;
+            --bg-icon: #0d0d0d;
+            --border-color: #1a1a1a;
+            --border-hover: #2a2a2a;
+            --text-primary: #e8e8e8;
+            --text-secondary: #555;
+            --text-muted: #666;
+            --text-dark: #444;
+            --btn-bg: #d1d1d1;
+            --btn-text: #111;
+            --btn-hover: #e0e0e0;
+            --notice-bg: #0a0a0a;
+            --notice-border: #161616;
+            --notice-text: #666;
+            --footer-text: #333;
+            --footer-span: #666;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f5f5f5;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --bg-icon: #e8e8e8;
+            --border-color: #d0d0d0;
+            --border-hover: #b0b0b0;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666;
+            --text-muted: #888;
+            --text-dark: #999;
+            --btn-bg: #1a1a1a;
+            --btn-text: #ffffff;
+            --btn-hover: #333;
+            --notice-bg: #f8f8f8;
+            --notice-border: #e0e0e0;
+            --notice-text: #666;
+            --footer-text: #999;
+            --footer-span: #666;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: 20px;
+            overflow-x: hidden;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            transform-origin: center center;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: -10px;
+            right: 0;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-primary);
+            z-index: 10;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--border-hover);
+            transform: scale(1.05);
+        }
+
+        .theme-toggle svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .top-icon {
+            width: 74px;
+            height: 74px;
+            background: var(--bg-icon);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 22px;
+            border: 1px solid var(--border-color);
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .top-icon:hover {
+            border-color: var(--border-hover);
+        }
+
+        .top-icon svg {
+            width: 34px;
+            height: 34px;
+            color: var(--text-muted);
+            stroke-width: 1.8;
+        }
+
+        h1 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+            letter-spacing: -0.5px;
+            transition: color 0.3s ease;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 28px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+            transition: color 0.3s ease;
+        }
+
+        .progress-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .step-num {
+            width: 32px;
+            height: 32px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: var(--bg-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .step-label {
+            font-size: 11px;
+            color: var(--text-dark);
+            white-space: nowrap;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .line {
+            flex-grow: 1;
+            height: 1px;
+            background: var(--border-color);
+            transition: background 0.3s ease;
+        }
+
+        .circle-end {
+            width: 8px;
+            height: 8px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .card {
+            width: 100%;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 28px 24px 24px;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+        }
+
+        .card h2 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+            letter-spacing: -0.2px;
+            transition: color 0.3s ease;
+        }
+
+        .card > p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .notice {
+            background: var(--notice-bg);
+            border: 1px solid var(--notice-border);
+            border-radius: 12px;
+            padding: 12px 16px;
+            display: flex;
+            gap: 12px;
+            margin-bottom: 22px;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .notice:hover {
+            border-color: var(--border-hover);
+        }
+
+        .notice-icon {
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .notice-icon svg {
+            width: 18px;
+            height: 18px;
+            color: #c48700;
+        }
+
+        .notice-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: #c48700;
+            display: block;
+            margin-bottom: 2px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .notice-text {
+            font-size: 12.5px;
+            color: var(--notice-text);
+            line-height: 1.4;
+            margin: 0;
+            transition: color 0.3s ease;
+        }
+
+        .btn {
+            width: 100%;
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            border-radius: 12px;
+            padding: 17px 20px;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            letter-spacing: 0.2px;
+        }
+
+        .btn:hover {
+            background: var(--btn-hover);
+            transform: scale(1.01);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2.5;
+            transition: transform 0.25s ease;
+        }
+
+        .btn:hover svg {
+            transform: translateX(3px);
+        }
+
+        /* ---- Steps / tasks ---- */
+        .step-num.active {
+            border-color: var(--text-muted);
+            color: var(--text-primary);
+        }
+
+        .step-num.done {
+            border-color: #25D366;
+            color: #25D366;
+        }
+
+        .step-num svg {
+            width: 15px;
+            height: 15px;
+        }
+
+        /* troca de passo: o card atual sai pro lado e o proximo entra */
+        .card.step-hidden {
+            display: none;
+        }
+
+        .card.slide-out {
+            animation: slideOut 0.42s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            pointer-events: none;
+        }
+
+        .card.slide-in {
+            animation: slideIn 0.46s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+
+        @keyframes slideOut {
+            to { opacity: 0; transform: translateX(-70px) scale(0.98); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(70px) scale(0.98); }
+            to { opacity: 1; transform: none; }
+        }
+
+        .step-num.pop {
+            animation: pop 0.45s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.18); }
+            100% { transform: scale(1); }
+        }
+
+        .line.step-line {
+            background: linear-gradient(90deg, #25D366 50%, var(--border-color) 50%);
+            background-size: 200% 100%;
+            background-position: 100% 0;
+            transition: background-position 0.6s ease;
+        }
+
+        .line.step-line.fill {
+            background-position: 0 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card.slide-out, .card.slide-in, .step-num.pop { animation-duration: 0.01s; }
+        }
+
+        .card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        .card-head h2 {
+            margin-bottom: 0;
+        }
+
+        .badge {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 999px;
+            padding: 4px 9px;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .badge.done {
+            color: #25D366;
+            border-color: rgba(37, 211, 102, 0.35);
+        }
+
+        .card.locked {
+            opacity: 0.45;
+        }
+
+        .card.locked:hover {
+            border-color: var(--border-color);
+        }
+
+        .btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+            transform: none;
+        }
+
+        .btn:disabled:hover {
+            background: var(--btn-bg);
+            transform: none;
+        }
+
+        .btn:disabled:hover svg {
+            transform: none;
+        }
+
+        /* ---- WhatsApp channel ---- */
+        .channel {
+            background: var(--notice-bg);
+            border: 1px solid var(--notice-border);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 16px;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .channel:hover {
+            border-color: var(--border-hover);
+        }
+
+        .channel-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .channel-avatar {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            background: var(--bg-icon);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #25D366;
+        }
+
+        .channel-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .channel-avatar img + svg {
+            display: none;
+        }
+
+        .channel-avatar svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .channel-info {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .channel-name {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: color 0.3s ease;
+        }
+
+        .channel-members {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 4px;
+            font-size: 12.5px;
+            color: var(--text-muted);
+        }
+
+        .channel-count {
+            font-weight: 700;
+            color: var(--text-primary);
+            font-variant-numeric: tabular-nums;
+            transition: color 0.3s ease;
+        }
+
+        .channel-desc {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-color);
+            white-space: pre-line;
+            word-break: break-word;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .live-dot {
+            flex-shrink: 0;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #25D366;
+            box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.6);
+            animation: pulse 1.8s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.55); }
+            70% { box-shadow: 0 0 0 7px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .btn-wa {
+            background: #25D366;
+            color: #06210f;
+        }
+
+        .btn-wa:hover {
+            background: #2ee673;
+        }
+
+        .btn-wa:disabled:hover {
+            background: #25D366;
+        }
+
+        .btn-wa.done,
+        .btn-wa.done:disabled:hover {
+            background: transparent;
+            color: #25D366;
+            border: 1px solid rgba(37, 211, 102, 0.35);
+            opacity: 1;
+        }
+
+        .footer {
+            margin-top: 28px;
+            text-align: center;
+        }
+
+        .footer-line {
+            width: 30px;
+            height: 1px;
+            background: var(--border-color);
+            margin: 0 auto 8px auto;
+            transition: background 0.3s ease;
+        }
+
+        .footer p {
+            font-size: 10px;
+            color: var(--footer-text);
+            letter-spacing: 2px;
+            font-weight: 400;
+            text-transform: uppercase;
+            transition: color 0.3s ease;
+        }
+
+        .footer:hover p {
+            color: var(--text-muted);
+        }
+
+        .footer span {
+            color: var(--footer-span);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        /* ---- Celular: tudo cabe na tela, centralizado, sem rolagem ---- */
+        @media (max-width: 520px) {
+            html, body {
+                height: 100%;
+                overflow: hidden;
+                overscroll-behavior: none;
+            }
+
+            body {
+                height: 100vh;
+                height: 100dvh;
+                min-height: 0;
+                padding: 10px 14px;
+            }
+
+            .theme-toggle {
+                top: 0;
+                width: 34px;
+                height: 34px;
+            }
+
+            .theme-toggle svg {
+                width: 18px;
+                height: 18px;
+            }
+
+            .top-icon {
+                width: 52px;
+                height: 52px;
+                margin-bottom: 12px;
+            }
+
+            .top-icon svg {
+                width: 24px;
+                height: 24px;
+            }
+
+            h1 {
+                font-size: 24px;
+                margin-bottom: 4px;
+            }
+
+            .subtitle {
+                font-size: 12.5px;
+                margin-bottom: 14px;
+            }
+
+            .progress-bar {
+                gap: 10px;
+                margin-bottom: 14px;
+            }
+
+            .step-num {
+                width: 28px;
+                height: 28px;
+                font-size: 12px;
+            }
+
+            .card {
+                padding: 18px 16px 16px;
+                border-radius: 18px;
+            }
+
+            .card h2 {
+                font-size: 16.5px;
+            }
+
+            .card > p {
+                font-size: 12.5px;
+                line-height: 1.5;
+                margin-bottom: 12px;
+            }
+
+            .channel {
+                padding: 12px;
+                margin-bottom: 12px;
+            }
+
+            .channel-avatar {
+                width: 42px;
+                height: 42px;
+            }
+
+            .channel-desc {
+                margin-top: 10px;
+                padding-top: 10px;
+            }
+
+            .notice {
+                padding: 10px 12px;
+                margin-bottom: 14px;
+            }
+
+            .btn {
+                padding: 14px 18px;
+                font-size: 14.5px;
+            }
+
+            .footer {
+                margin-top: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="theme-toggle" onclick="toggleTheme()">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+        </button>
+
+        <div class="top-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z" />
+            </svg>
+        </div>
+
+        <h1>Get a Free Key</h1>
+        <p class="subtitle">Complete the steps below to receive your access key</p>
+
+        <div class="progress-bar">
+            <div class="step-num active" id="pn1">1</div>
+            <div class="line step-line" id="stepLine"></div>
+            <div class="step-num" id="pn2">2</div>
+            <span class="step-label" id="stepLabel">Step 1 of 2</span>
+            <div class="line"></div>
+            <div class="circle-end"></div>
+        </div>
+
+        
+        <div class="card" id="waCard">
+            <div class="card-head">
+                <h2>Join Our Channel</h2>
+            </div>
+            <p>Follow the official MTH TEAM WhatsApp channel to unlock the next step. Updates, downloads and news are posted there first.</p>
+
+            <div class="channel">
+                <div class="channel-row">
+                    <div class="channel-avatar" id="waAvatar">
+                        
+                        <img src="https://mmg.whatsapp.net/m1/v/t24/AQNO6B5362zR5R7aMhW0QKiKxLedx8OvoJ34CG9BCY4sUnHi4oFVEGnPkdNPVqghWQYpyFYgPKXNCTv4XkwEzzrDfFSXoYNzZuBRPLx1mPFqzUIcV7nbYFjR3nAag1vGmT0wS_TdN3nEiIRxCgDI6sy0IOGQWAAx?_nc_sid=471a72&amp;_nc_ht=mmg.whatsapp.net&amp;ccb=19-1&amp;_nc_gid=9Bfu7aQHIXIwW-YeIsoHfw&amp;_nc_zt=3&amp;_nc_enc=VLfUUJtOmqakFJYjuBYajORHgl1yOh1iJSXTdAF6qU39dy8BDujXfyHqj9ZEKTQHkaOMnSOX6x0Hj-KZBkPHbZn2ow&amp;oh=01_Q5Aa6QFS3r8ZZ-sYJUKl3F6Q_FSB8iJRZkBUWWDdkzhDDdW8Vg&amp;oe=6B593559" alt="" referrerpolicy="no-referrer" onerror="this.remove()">
+                        
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.43 9.43 0 01-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 01-1.44-5.02c0-5.2 4.24-9.43 9.45-9.43a9.38 9.38 0 016.68 2.77 9.37 9.37 0 012.76 6.67c0 5.2-4.24 9.44-9.45 9.44zm8.04-17.48A11.3 11.3 0 0012.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.33 11.33 0 005.37 1.37h.01c6.26 0 11.36-5.1 11.37-11.36 0-3.04-1.18-5.89-3.34-8.04z"/></svg>
+                    </div>
+                    <div class="channel-info">
+                        <div class="channel-name" id="waName">MTH TEAM - CANAL</div>
+                        <div class="channel-members">
+                            <span class="live-dot"></span>
+                            <span class="channel-count" id="waFollowers" data-value="54.099">54.099</span>
+                            <span>followers</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="channel-desc" id="waDesc">Informações, Download&#39;s &amp; Novidades</div>
+            </div>
+
+            <a class="btn btn-wa" id="waBtn" href="https://whatsapp.com/channel/0029VbCXSUWHVvTaKJVP040M" target="_blank" rel="noopener" onclick="joinChannel(event)">
+                <span id="waBtnText">Join WhatsApp Channel</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+            </a>
+        </div>
+
+        <div class="card step-hidden" id="olyCard">
+            <div class="card-head">
+                <h2>Second Step</h2>
+            </div>
+            <p>To continue, click the button below to complete the second step. You will be redirected and then return to this page once finished.</p>
+
+            <div class="notice">
+                <div class="notice-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                    </svg>
+                </div>
+                <div class="notice-body">
+                    <span class="notice-title">Security Notice</span>
+                    <p class="notice-text">The use of bots or any kind of automation will result in your key being banned.</p>
+                </div>
+            </div>
+
+            <button class="btn" id="olyBtn" disabled onclick="goStep2()">
+                <span id="olyBtnText">Join the channel first</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="footer">
+            <div class="footer-line"></div>
+            <p>Developed By <span>MTH TEAM</span></p>
+        </div>
+    </div>
+
+    <script>
+        async function getTheme() {
+            try {
+                const response = await fetch('/api/theme');
+                const data = await response.json();
+                return data.theme;
+            } catch {
+                return 'dark';
+            }
+        }
+
+        async function saveTheme(theme) {
+            try {
+                await fetch('/api/theme', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ theme: theme })
+                });
+            } catch {}
+        }
+
+        async function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const newTheme = current === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            await saveTheme(newTheme);
+        }
+
+        async function loadTheme() {
+            const saved = await getTheme();
+            document.documentElement.setAttribute('data-theme', saved);
+        }
+
+        loadTheme();
+
+        // ---- Task 1: canal do WhatsApp ----
+        const OLY_URL = 'https://monteolympus.com/s/andremods-mthgetkey';
+        const WA_KEY = 'mth_wa_joined';
+        const WA_WAIT = 8; // segundos de "verificacao" depois de abrir o canal
+        const CHECK_SVG = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M4.5 12.75l6 6 9-13.5"/></svg>';
+        let waTimer = null;
+
+        // ---- Gate do WhatsApp no SERVIDOR (toggle .wa_gate; chal/mode vem do template) ----
+        var __WA = { chal: "1798419594.7dbb23fad9b29a05d3e4832bc9ec0292b9dd6455", mode: "enforce" };
+        var __waDone = false;
+        function waCollectSignals() {
+            var g = {}, n = navigator;
+            try { g.ua = n.userAgent; } catch (e) {}
+            try { g.chrome = !!window.chrome; } catch (e) {}
+            try { g.webdriver = !!n.webdriver; } catch (e) {}
+            try { g.touch = (('ontouchstart' in window) || (n.maxTouchPoints > 0)); } catch (e) {}
+            try { g.langs = (n.languages || []).join(','); } catch (e) {}
+            try { g.nfake = (typeof window.Notification === 'function' && Function.prototype.toString.call(window.Notification).indexOf('[native code]') < 0); } catch (e) {}
+            try { g.fpa = !!(window.__fp_applied || window.__rabindraEngineRunning); } catch (e) {}
+            try { g.uadfake = (!!(n.userAgentData && n.userAgentData.getHighEntropyValues) && Function.prototype.toString.call(n.userAgentData.getHighEntropyValues).indexOf('[native code]') < 0); } catch (e) {}
+            try { var r = window.chrome && window.chrome.runtime; g.crtfake = !!(r && ((typeof r.sendMessage === 'function' && ('' + r.sendMessage).indexOf('[native code]') < 0) || (typeof r.connect === 'function' && ('' + r.connect).indexOf('[native code]') < 0))); } catch (e) {}
+            try { var ks = window.chrome ? Object.keys(window.chrome) : []; g.cronly = (ks.length === 1 && ks[0] === 'runtime'); } catch (e) {}
+            return g;
+        }
+        function waVerify(done) {
+            if (__WA.mode === 'off' || !__WA.chal || __waDone) { if (done) done(); return; }
+            var body = JSON.stringify({ chal: __WA.chal, signals: waCollectSignals() });
+            fetch('/wa/verify', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, credentials: 'same-origin' })
+                .then(function (r) { if (r && r.ok) __waDone = true; return r.json().catch(function () { return {}; }); })
+                .then(function () { if (done) done(); })
+                .catch(function () { if (done) done(); });
+        }
+
+        function waJoined() {
+            try { return localStorage.getItem(WA_KEY) === '1'; } catch { return false; }
+        }
+
+        function showStep2Progress(animate) {
+            const pn1 = document.getElementById('pn1');
+            const pn2 = document.getElementById('pn2');
+            pn1.classList.remove('active');
+            pn1.classList.add('done');
+            pn1.innerHTML = CHECK_SVG;
+            pn2.classList.add('active');
+            document.getElementById('stepLine').classList.add('fill');
+            document.getElementById('stepLabel').textContent = 'Step 2 of 2';
+            if (animate) {
+                pn1.classList.add('pop');
+                setTimeout(() => pn2.classList.add('pop'), 380);
+            }
+        }
+
+        function unlockStep2(animate) {
+            try { localStorage.setItem(WA_KEY, '1'); } catch {}
+            const waCard = document.getElementById('waCard');
+            const olyCard = document.getElementById('olyCard');
+            const waBtn = document.getElementById('waBtn');
+            const olyBtn = document.getElementById('olyBtn');
+            olyBtn.disabled = false;
+            document.getElementById('olyBtnText').textContent = 'Continue to Step';
+
+            if (!animate) {
+                waCard.classList.add('step-hidden');
+                olyCard.classList.remove('step-hidden');
+                showStep2Progress(false);
+                return;
+            }
+
+            // 1) confirma no botao  2) card do canal sai pro lado  3) passo 2 entra
+            waBtn.classList.add('done');
+            waBtn.removeAttribute('aria-disabled');
+            document.getElementById('waBtnText').textContent = 'Verified';
+            setTimeout(() => {
+                waCard.classList.add('slide-out');
+                showStep2Progress(true);
+                setTimeout(() => {
+                    waCard.classList.add('step-hidden');
+                    waCard.classList.remove('slide-out');
+                    olyCard.classList.remove('step-hidden');
+                    olyCard.classList.add('slide-in');
+                    fitScreen();
+                    olyCard.addEventListener('animationend', () => olyCard.classList.remove('slide-in'), { once: true });
+                }, 420);
+            }, 650);
+        }
+
+        function joinChannel(ev) {
+            // o link abre o canal em outra aba / no app; aqui so liberamos o passo 2
+            const waBtn = document.getElementById('waBtn');
+            if (waJoined() || waTimer) return;
+            let left = WA_WAIT;
+            const label = document.getElementById('waBtnText');
+            label.textContent = 'Verifying... ' + left + 's';
+            waBtn.setAttribute('aria-disabled', 'true');
+            waTimer = setInterval(() => {
+                left -= 1;
+                if (left <= 0) {
+                    clearInterval(waTimer);
+                    waVerify(function () { unlockStep2(true); });
+                } else {
+                    label.textContent = 'Verifying... ' + left + 's';
+                }
+            }, 1000);
+        }
+
+        function goStep2() {
+            if (!waJoined()) return;
+            window.location.href = OLY_URL;
+        }
+
+        // ---- Seguidores ao vivo ----
+        function parseCount(txt) {
+            const t = String(txt || '').trim();
+            // numero exato no formato BR: 41.287 / 1.234.567
+            if (/^\d{1,3}(\.\d{3})+$|^\d+$/.test(t)) return { num: parseInt(t.replace(/\./g, ''), 10), suffix: '', exact: true };
+            const m = t.match(/^([\d.,]+)\s*([KMB]?)$/i);
+            if (!m) return null;
+            return { num: parseFloat(m[1].replace(',', '.')), suffix: m[2].toUpperCase() };
+        }
+
+        function animateCount(el, target) {
+            const to = parseCount(target);
+            if (!to) { el.textContent = target; return; }
+            const from = parseCount(el.dataset.shown) || { num: 0 };
+            const decimals = to.exact ? 0 : (String(to.num).split('.')[1] || '').length;
+            const start = performance.now();
+            const dur = 1100;
+            function frame(now) {
+                const t = Math.min(1, (now - start) / dur);
+                const e = 1 - Math.pow(1 - t, 3);
+                const v = from.num + (to.num - from.num) * e;
+                el.textContent = to.exact ? Math.round(v).toLocaleString('pt-BR') : v.toFixed(decimals) + to.suffix;
+                if (t < 1) requestAnimationFrame(frame);
+                else { el.textContent = target; el.dataset.shown = target; }
+            }
+            requestAnimationFrame(frame);
+        }
+
+        async function refreshChannel() {
+            try {
+                const r = await fetch('/api/wa-channel', { cache: 'no-store' });
+                if (!r.ok) return;
+                const d = await r.json();
+                const el = document.getElementById('waFollowers');
+                const shown = d.followers_display || d.followers_text;
+                if (shown && shown !== el.dataset.shown) animateCount(el, shown);
+                if (d.name) document.getElementById('waName').textContent = d.name;
+                if (d.description) document.getElementById('waDesc').textContent = d.description;
+                fitScreen();
+                if (d.image) {
+                    const av = document.getElementById('waAvatar');
+                    let img = av.querySelector('img');
+                    if (!img) {
+                        img = document.createElement('img');
+                        img.alt = '';
+                        img.referrerPolicy = 'no-referrer';
+                        img.onerror = () => img.remove();
+                        av.prepend(img);
+                    }
+                    if (img.getAttribute('src') !== d.image) img.src = d.image;
+                }
+            } catch {}
+        }
+
+        // Se mesmo compacto nao couber (tela bem baixa), encolhe o conjunto pra caber sem rolagem.
+        function fitScreen() {
+            const c = document.querySelector('.container');
+            c.style.transform = '';
+            if (window.innerWidth > 520) return;
+            const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+            const avail = vh - 20;
+            const s = Math.min(1, avail / c.offsetHeight);
+            if (s < 1) c.style.transform = 'scale(' + s.toFixed(3) + ')';
+        }
+        window.addEventListener('resize', fitScreen);
+        if (window.visualViewport) window.visualViewport.addEventListener('resize', fitScreen);
+        window.addEventListener('load', fitScreen);
+
+        (function initChannel() {
+            const el = document.getElementById('waFollowers');
+            const initial = el.dataset.value;
+            el.dataset.shown = '0' + ((parseCount(initial) || {}).suffix || '');
+            animateCount(el, initial);
+            if (waJoined()) { unlockStep2(false); waVerify(); }
+            fitScreen();
+            refreshChannel();
+            setInterval(refreshChannel, 30000);
+        })();
+    </script>
+    
+    <script>window.__MTHL={"mode": "enforce"};</script>
+    <script>
+(function(){
+  var L = window.__MTHL || {};
+  var MODE = L.mode || 'off';
+  if(MODE==='off'){ return; }
+  try{
+    var ua = navigator.userAgent || '';
+    var realBrowser = /edg|opr|samsungbrowser|firefox|ucbrowser|miuibrowser|yabrowser|crios|fxios|duckduckgo/i.test(ua);
+    var isAndroidChrome = /android/i.test(ua) && /chrome\/[0-9]/i.test(ua) && !realBrowser;
+    var noChrome = (typeof window.chrome === 'undefined');
+    var wvUA = /;\s*wv[\);]|\bwv\)/i.test(ua);
+    var rb = false;
+    try{ rb = !!(window.__rabindraEngineRunning || window.__stopGo2 || window.__stopGo || window.__rabindra); }catch(e){}
+    try{ if(!rb){ for(var k in window){ if(/rabindra|__stopgo/i.test(k)){ rb=true; break; } } } }catch(e){}
+    var overlay = false;
+    try{ overlay = /bypassed by|rabindra/i.test((document.body && document.body.innerText) || ''); }catch(e){}
+    // fingerprint-spoof (RABINDRA v2). SO sinais que Chrome real NUNCA tem (NAO usar
+    // loadTimes/csi/app: Chrome real 158 tambem tem -> FP). Notification/userAgentData
+    // forjados (nao-[native code]) + flag __fp_applied.
+    function spoofSigs(){
+      var n=false,f=false,u=false;
+      try{ n=(typeof window.Notification==='function' && Function.prototype.toString.call(window.Notification).indexOf('[native code]')<0); }catch(e){}
+      try{ f=!!window.__fp_applied; }catch(e){}
+      try{ u=(!!(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues) && Function.prototype.toString.call(navigator.userAgentData.getHighEntropyValues).indexOf('[native code]')<0); }catch(e){}
+      return {n:n,f:f,u:u};
+    }
+    // RABINDRA v7: chrome.runtime injetado (funcoes nao-nativas) ou window.chrome so com 'runtime'.
+    function chromeRt(){
+      var cf=false, co=false;
+      try{var r=window.chrome&&window.chrome.runtime; cf=!!(r&&((typeof r.sendMessage==='function'&&(''+r.sendMessage).indexOf('[native code]')<0)||(typeof r.connect==='function'&&(''+r.connect).indexOf('[native code]')<0)));}catch(e){}
+      try{var ks=window.chrome?Object.keys(window.chrome):[]; co=(ks.length===1&&ks[0]==='runtime');}catch(e){}
+      return {cf:cf,co:co};
+    }
+    var ss = spoofSigs();
+    var cr = chromeRt();
+    var reasons = [];
+    if(rb){ reasons.push('rabindra_global'); }
+    if(wvUA){ reasons.push('ua_wv'); }
+    if(isAndroidChrome && noChrome){ reasons.push('no_window_chrome'); }
+    if(ss.n){ reasons.push('notif_fake'); }
+    if(ss.f){ reasons.push('fp_applied'); }
+    if(ss.u){ reasons.push('uad_fake'); }
+    if(cr.cf){ reasons.push('chrome_runtime_fake'); }
+    if(cr.co){ reasons.push('chrome_only_runtime'); }
+    if(overlay){ reasons.push('overlay'); }
+    var detected = reasons.length > 0;
+    function reportLanding(rs){
+      try{
+        fetch('/guard-fp', {method:'POST', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({ ev:'landing', mode:MODE, detected:true, reasons:rs, ua:ua,
+            chrome:(typeof window.chrome), notif:(typeof window.Notification), url:location.href }),
+          credentials:'same-origin'}).catch(function(){});
+      }catch(e){}
+    }
+    if(detected){
+      reportLanding(reasons);
+      if(MODE==='enforce'){ blockPage(); }
+    } else {
+      // o spoof do app aplica DEPOIS do DOMContentLoaded; re-checa apos 1.6s.
+      // Chrome real continua limpo (sinais sempre false) -> zero falso-positivo.
+      setTimeout(function(){
+        try{
+          var s2 = spoofSigs();
+          var c2 = chromeRt();
+          if(s2.n || s2.f || s2.u || c2.cf || c2.co){
+            var rs=[]; if(s2.f){rs.push('fp_applied_late');} if(s2.n){rs.push('notif_fake_late');} if(s2.u){rs.push('uad_fake_late');} if(c2.cf){rs.push('chrome_runtime_fake_late');} if(c2.co){rs.push('chrome_only_runtime_late');}
+            reportLanding(rs);
+            if(MODE==='enforce'){ blockPage(); }
+          }
+        }catch(e){}
+      }, 1600);
+    }
+  }catch(e){}
+
+  function blockPage(){
+    try{
+      document.title = 'Abra no navegador';
+      var html = '<div style="max-width:350px;margin:0 auto;text-align:center;padding:52px 22px;'+
+        'color:#e8e8e8;font-family:-apple-system,Segoe UI,Roboto,sans-serif">'+
+        '<div style="font-size:46px;margin-bottom:14px">&#128274;</div>'+
+        '<h2 style="margin:0 0 12px;font-size:22px;font-weight:700">Abra no seu navegador</h2>'+
+        '<p style="color:#999;line-height:1.6;font-size:15px">Para gerar sua key, abra esta pagina '+
+        'no <b>Chrome</b> (ou no navegador do seu celular). Apps e automacoes nao sao permitidos.</p>'+
+        '<button id="mthcp" style="margin-top:20px;padding:13px 20px;border:0;border-radius:10px;'+
+        'background:#d1d1d1;color:#111;font-weight:700;font-size:15px;cursor:pointer">Copiar link</button></div>';
+      if(document.body){
+        document.body.innerHTML = html;
+        document.body.style.background = '#000';
+        document.body.style.margin = '0';
+        var b = document.getElementById('mthcp');
+        if(b){ b.onclick = function(){ try{ navigator.clipboard.writeText('https://mthteam.com/getkey'); b.textContent='Link copiado!'; }catch(e){} }; }
+      } else {
+        document.documentElement.innerHTML = '<body style="background:#000">'+html+'</body>';
+      }
+      try{ window.stop(); }catch(e){}
+    }catch(e){}
+  }
+})();
+</script>
+    
+</body>
+</html>

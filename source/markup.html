@@ -1,0 +1,186 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>MTH PROXY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;800&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head><body>
+
+<div class="stage" id="stage" aria-hidden="true">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+</div>
+
+<div class="wrap">
+
+  <!-- LOGIN -->
+  <section id="view-login" class="login hidden">
+    <div class="authbox">
+      <img class="logoBig" src="logo.png?v=733ab3cd" alt="PROXY MTH">
+      <form id="loginForm" autocomplete="off">
+        <div class="fg">
+          <label for="key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M16 7l3 3M14 9l2 2"/></svg>Your access key</label>
+          <div class="fld">
+            <svg class="kico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <input id="key" type="password" inputmode="text" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="Paste your key here">
+            <button type="button" class="paste" id="pasteBtn" title="Paste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M16 5h2a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h2"/></svg>Paste</button>
+            <span class="eye hidden" id="eye" title="mostrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+          </div>
+          <div class="glow"></div>
+        </div>
+        <button class="btn" id="loginBtn" type="submit">Sign in</button>
+      </form>
+      <div class="msg" id="loginMsg"></div>
+      <div class="foot">
+        <div class="fdiv">don't have a key yet?</div>
+        <a class="flink" id="getkeyBtn" href="https://t.me/romaniodev" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M16 7l3 3M14 9l2 2"/></svg>GetKey In Telegram <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP -->
+  <div id="view-app" class="hidden">
+    <div class="hdr">
+      <div class="hdrL"><img src="logo.png?v=733ab3cd" alt=""><b>MTH TEAM</b></div>
+      <div class="hdrR"><span class="khint" id="khint">—</span><span class="sair" id="logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</span></div>
+    </div>
+
+    <!-- FUNÇÕES -->
+    <section id="tab-func">
+      <div class="sect">
+        <span class="lbl">Features</span>
+        <div class="row">
+          <div class="rinfo"><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><div><div class="rn">Aim Collider</div><div class="rd">Sets the aim hit region</div></div></div>
+          <div class="sw" id="sw_aim"></div>
+        </div>
+        <div class="parts" id="parts">
+          <div class="plabel">Target zone</div>
+          <div class="pillrow">
+            <div class="pill" data-p="0">Head</div>
+            <div class="pill" data-p="1">Neck</div>
+            <div class="pill" data-p="2">Chest</div>
+          </div>
+          <div class="manrow">
+            <div class="maninfo"><span class="manic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="4" cy="12" r="2"/><circle cx="17" cy="6" r="2"/><circle cx="17" cy="18" r="2"/></svg></span><div><div class="rn" style="font-size:13px">Manual</div><div class="rd">Fine-tune hit height</div></div></div>
+            <div class="sw" id="sw_manual"></div>
+          </div>
+          <div class="hslider-wrap" id="hsliderWrap">
+            <div class="hslider-top"><span class="plabel">Hit height</span><span class="hslider-val" id="hsliderVal">0.84</span></div>
+            <div class="hfig">
+              <svg id="boneco" viewBox="0 0 70 148" width="70" height="148" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M26.5,10 Q27.5,2 35,1 Q42.5,2 43.5,10 Q40.5,5 35,4.5 Q29.5,5 26.5,10Z" fill="rgba(255,255,255,.14)"/>
+                <ellipse cx="35" cy="13" rx="9" ry="11" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.26)" stroke-width="1.2"/>
+                <ellipse cx="31.5" cy="12" rx="1.6" ry="2" fill="rgba(0,0,0,.38)"/>
+                <ellipse cx="38.5" cy="12" rx="1.6" ry="2" fill="rgba(0,0,0,.38)"/>
+                <path d="M34,15.5 Q35,17.5 36,15.5" stroke="rgba(255,255,255,.1)" stroke-width="0.8" fill="none"/>
+                <path d="M32.5,19.5 Q35,21.5 37.5,19.5" stroke="rgba(255,255,255,.12)" stroke-width="0.8" fill="none"/>
+                <path d="M26,11 Q23.5,13.5 26,17" stroke="rgba(255,255,255,.18)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+                <path d="M44,11 Q46.5,13.5 44,17" stroke="rgba(255,255,255,.18)" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+                <path d="M32,24 Q31.5,28 32,30 Q33.5,31 35,31 Q36.5,31 38,30 Q38.5,28 38,24 Q37,23 35,23 Q33,23 32,24Z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.18)" stroke-width="0.8"/>
+                <path d="M20,30 C15.5,36 13,47 13,58 C13,65 14,70 16,73 Q17.5,75 20,73 C18.5,70 17.5,64 17.5,58 C17.5,47 20,36 23,30Z" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+                <path d="M50,30 C54.5,36 57,47 57,58 C57,65 56,70 54,73 Q52.5,75 50,73 C51.5,70 52.5,64 52.5,58 C52.5,47 50,36 47,30Z" fill="rgba(255,255,255,.09)" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+                <ellipse cx="18" cy="75" rx="3.5" ry="4.5" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.18)" stroke-width="0.8"/>
+                <ellipse cx="52" cy="75" rx="3.5" ry="4.5" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.18)" stroke-width="0.8"/>
+                <path d="M20,30 C17,35 16,45 17,55 C18,62 21,67 25,69 Q30,71.5 35,71.5 Q40,71.5 45,69 C49,67 52,62 53,55 C54,45 53,35 50,30 C45.5,27.5 40.5,26 35,26 C29.5,26 24.5,27.5 20,30Z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
+                <path d="M29.5,29 L32.5,36 L35,39 L37.5,36 L40.5,29" stroke="rgba(255,255,255,.16)" stroke-width="1" fill="none" stroke-linejoin="round"/>
+                <path d="M17,66 Q35,70 53,66" stroke="rgba(255,255,255,.12)" stroke-width="1" fill="none"/>
+                <path d="M23,71 C21,75 20.5,82 21,92 L21,124 C21,135 22,141 23,144 L28,144 C29,141 30,135 30,124 L30,92 C30.5,82 30,75 28,71Z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+                <path d="M42,71 C44,75 44.5,82 44,92 L44,124 C44,135 43,141 42,144 L47,144 C48,141 49,135 49,124 L49,92 C49.5,82 49,75 47,71Z" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+                <path d="M22,141 Q19,144.5 18,146 Q17.5,147.5 20,147 L29,147 Q30.5,146.5 29.5,145.5 Q28,144 29,141Z" fill="rgba(255,255,255,.13)" stroke="rgba(255,255,255,.18)" stroke-width="0.8"/>
+                <path d="M41,141 Q43,144 42,145.5 Q41,146.5 42.5,147 L51.5,147 Q54,147.5 53.5,146 Q52.5,144.5 49.5,141Z" fill="rgba(255,255,255,.13)" stroke="rgba(255,255,255,.18)" stroke-width="0.8"/>
+                <defs><filter id="gdot" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+                <line id="aimLine" x1="2" y1="31" x2="68" y2="31" stroke="#2e8fff" stroke-width="1" stroke-dasharray="3 2" opacity="0.5"/>
+                <circle id="aimRing" cx="35" cy="31" r="8.5" stroke="#2e8fff" stroke-width="1" fill="none" opacity="0.3"/>
+                <circle id="aimDot" cx="35" cy="31" r="4.5" fill="#2e8fff" opacity="0.9" filter="url(#gdot)"/>
+              </svg>
+            </div>
+            <input type="range" class="hslider" id="hslider" min="50" max="99" step="1" value="84">
+            <div class="hslider-labels"><span>0.50</span><span>1.00 · head</span></div>
+          </div>
+          <div class="cabnote" id="cabnote"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 10v4M12 17.5v.01"/></svg><span>Head may register fake damage on stationary enemies</span></i></div>
+        </div>
+        <div class="row">
+          <div class="rinfo"><span class="ric"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></span><div><div class="rn">ESP Marker</div><div class="rd">Marks enemies on the map</div></div></div>
+          <div class="sw" id="sw_esp"></div>
+        </div>
+        <div class="espstyles" id="espstyles">
+          <div class="plabel">Marker style</div>
+          <div class="espselect"><button type="button" id="espPrev" aria-label="Previous marker style">‹</button><span class="espvalue" id="espStyleValue">Style 1</span><button type="button" id="espNext" aria-label="Next marker style">›</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONECTAR -->
+    <section id="tab-tut" class="hidden">
+      <div class="sect">
+        <span class="lbl">Connect</span>
+        <div class="connect">
+          <div class="cicon"><img class="appimg" src="[data-uri]" alt="Hiddify"></div>
+          <h3 class="ctitle">Connect with Hiddify</h3>
+          <p class="cdesc">Tap below to open <b>Hiddify</b> with the <b>MTH PROXY</b> profile already set up. Hit connect, then launch your game.</p>
+          <ol class="steps"><li><span class="n">1</span>Install Hiddify (first time only)</li><li><span class="n">2</span>Tap <b>Open in Hiddify</b></li><li><span class="n">3</span>Press connect and open the game</li></ol>
+          <button class="btn cbtn" id="openHiddify">Open in Hiddify</button>
+          <div class="cfoot">
+            <a class="flink2" id="hiddifyLink" target="_blank" rel="noopener noreferrer">Get the app</a>
+            <span class="sep">·</span>
+            <button class="flink2" id="copyCfg" type="button">Copy config</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- PROFILE -->
+    <section id="tab-profile" class="hidden">
+      <div class="sect">
+        <span class="lbl">Profile</span>
+        <div class="pcard">
+          <div class="phead">
+            <span class="avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+            <div><div class="pstat" id="pStatus"><i></i><span id="pStatusTxt">Checking…</span></div></div>
+          </div>
+          <div class="pfield">
+            <label for="pKey">Access key</label>
+            <div class="pkey">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              <input id="pKey" type="password" readonly autocomplete="off" spellcheck="false" value="">
+              <button class="pbtn" id="pEye" type="button" title="Show"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              <button class="pbtn" id="pCopy" type="button" title="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="pcard">
+          <div class="prow"><span class="pk">Expires</span><span class="pv" id="pExp">—</span></div>
+          <div class="prow"><span class="pk">Time left</span><span class="pv" id="pLeft">—</span></div>
+          <div class="prow"><span class="pk">Signed in</span><span class="pv" id="pSince">—</span></div>
+        </div>
+        <button class="btn pout" id="pLogout" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button>
+      </div>
+    </section>
+    <!-- BOTAO "Abrir Free Fire" ESCONDIDO (launch via web nao abre o app por causa da trava BROWSABLE do Chrome). Descomentar esta div pra reativar:
+    <div class="ffwrap" id="ffwrap"><a class="ffbtn" id="openFF" href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.dts.freefireth;end"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>Abrir Free Fire normal</a></div>
+    -->
+  </div>
+</div>
+
+<!-- NAV -->
+<div id="nav" class="nav hidden">
+  <div class="tab on" data-t="func"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-6M6 20v-10M18 20V8M6 10 12 4l6 4"/></svg>Features</div>
+  <div class="tab" data-t="tut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg>Connect</div>
+  <div class="tab" data-t="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Profile</div>
+</div>
+
+<div class="okpop" id="okpop" aria-live="polite">
+  <div class="okcard">
+    <div class="okring"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" pathLength="30"/></svg></div>
+    <div class="okt">Access granted</div>
+    <div class="okinfo"><div><span>Expires</span><b id="okExp">—</b></div><div><span>Time left</span><b id="okLeft">—</b></div></div>
+    <div class="okbar"><i></i></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+
+
+
+
+</body></html>
