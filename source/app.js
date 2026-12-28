@@ -4,7 +4,8 @@ const DEMO_KEY='ROMANIO-MODS-DONE-CRACK';
 let demoMode=false;try{demoMode=localStorage.getItem('mth_demo')==='1';}catch(e){}
 let demoState={hint:'ROMANIO',exp:Math.floor(Date.now()/1000)+30*86400,since:Math.floor(Date.now()/1000),esp_moco:0,aim_collider:false,ac_part:0,ac_height:0};
 const VLESS_LINK='vless://b4671daa-2e6b-4826-9610-9dd36c0a6736@104.234.186.43:58743?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=uw2ziSJkWFoe-_a9hhLRe_ot1H7ODWAvm45dBYmGvkg&sid=4d8ffa8ac397f861&type=tcp&headerType=none#MTH%20PROXY';
-const HIDDIFY_LINK='hiddify://import/'+VLESS_LINK;
+const SUB_URL='https://romaniomods.github.io/romaniomodsxmthteamcrackdone/sub.txt';
+const HIDDIFY_LINK='hiddify://import/'+SUB_URL+'#MTH%20PROXY';
 const demoCfg={hiddify:'https://app.hiddify.com/',vless:VLESS_LINK};
 function demoReply(data,status){return Promise.resolve(new Response(JSON.stringify(data),{status:status||200,headers:{'content-type':'application/json'}}));}
 const api=(p,o={})=>{
