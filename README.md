@@ -10,7 +10,7 @@
 - زر **GetKey In Telegram** يفتح: https://t.me/romaniodev
 - زر **Open in Hiddify** يفتح تطبيق Hiddify عبر الرابط العميق:
   `hiddify://import/https://romaniomods.github.io/romaniomodsxmthteamcrackdone/sub.txt#MTH%20PROXY`
-- ملف الاشتراك: `sub.txt` ويحتوي رابط `vless://` الخاص بالبروكسي (مناسب لـ Hiddify 5.9.15 الذي يرفض روابط `hiddify://import/vless://...` المباشرة).
+- ملف الاشتراك: `sub.txt` ويحتوي رابط `vless://` مشفّراً بـ Base64 مثل صيغة اشتراك الموقع الأصلي (مناسب لـ Hiddify 5.9.15 الذي يرفض روابط `hiddify://import/vless://...` المباشرة).
 - زر **Copy config** ينسخ رابط `vless://` نفسه.
 
 ## ملاحظات
